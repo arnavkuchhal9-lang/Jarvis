@@ -1,16 +1,161 @@
-# React + Vite
+# 🤖 JARVIS – Your Personal AI Desktop Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**JARVIS** is a personal AI desktop assistant built using Python, React, Electron, FastAPI, and Ollama. It is designed to make everyday computer interactions easier through text and voice commands.
 
-Currently, two official plugins are available:
+The goal is to build a smart desktop assistant that can understand users, respond naturally, and eventually automate everyday tasks.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+### Currently Implemented
+- 💬 AI-powered chatbot using a locally running LLM.
+- 🧠 Local AI responses using Ollama and Llama 3.2 (3B).
+- 🎙️ Speech-to-Text using SpeechRecognition.
+- 🔊 Text-to-Speech using pyttsx3.
+- 👨 Male and female voice switching.
+- ⚙️ Voice settings panel.
+- 🖥️ Floating desktop assistant icon.
+- 🪟 Separate desktop chat window.
+- 🔗 React frontend connected to Python FastAPI backend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Planned Features
+- 🌐 Multilingual support (Hindi, English, Hinglish, and more).
+- 🗣️ Automatic language detection.
+- 🎭 Different voice moods and speaking styles.
+- 🎧 Wake-word activation (Hey JARVIS).
+- 📂 File and PDF management.
+- 🌍 Browser and YouTube automation.
+- 📧 Email and messaging assistance.
+- 🖥️ Desktop automation and application control.
 
-## Expanding the Oxlint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| FastAPI | Backend API |
+| React.js | User interface |
+| Electron.js | Desktop application |
+| Ollama | Local AI model runtime |
+| Llama 3.2 (3B) | AI language model |
+| pyttsx3 | Text-to-Speech |
+| SpeechRecognition | Speech-to-Text |
+| Vite | Frontend development |
+
+## 📁 Project Structure
+
+```text
+JARVIS/
+│
+├── backend/
+│   ├── main.py
+│   ├── voice_settings.py
+│   ├── list_voices.py
+│   └── test_all_voices.py
+│
+├── frontend/
+│   ├── electron/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   └── App.css
+│   ├── package.json
+│   └── index.html
+│
+├── venv/
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Requirements
+
+- Windows 10/11
+- Python 3.10+
+- Node.js and npm
+- Ollama
+- Git
+
+## 🚀 Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd JARVIS
+```
+
+### 2. Create and Activate Python Virtual Environment
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install Backend Dependencies
+
+```powershell
+pip install fastapi uvicorn requests pyttsx3 SpeechRecognition pyaudio pywin32
+```
+
+### 4. Install Ollama and Download the Model
+
+Install Ollama from:
+
+https://ollama.com/
+
+Download the model:
+
+```powershell
+ollama pull llama3.2:3b
+```
+
+Make sure Ollama is running.
+
+### 5. Install Frontend Dependencies
+
+```powershell
+cd frontend
+npm install
+```
+
+## ▶️ Running JARVIS
+
+JARVIS requires the backend and frontend to run.
+
+**Terminal 1 – Backend**
+
+```powershell
+cd D:\JARVIS
+.\venv\Scripts\Activate.ps1
+uvicorn main:app --reload --app-dir D:\JARVIS\backend
+```
+
+**Terminal 2 – Frontend**
+
+```powershell
+cd D:\JARVIS\frontend
+npm run dev
+```
+
+**Terminal 3 – Electron Desktop App**
+
+```powershell
+cd D:\JARVIS\frontend
+npm run electron
+```
+
+Make sure the backend, frontend, and Ollama are running before using the desktop assistant.
+
+## 🎯 Project Vision
+
+The long-term vision is to transform JARVIS into an intelligent personal desktop AI assistant that can interact with the user through natural voice conversations and help automate everyday computer tasks.
+
+This project is being developed step by step, starting with a working local AI chatbot and gradually adding advanced voice and desktop automation capabilities.
+
+## 👨‍💻 Developer
+
+**Arnav**
+
+Personal AI Assistant Project – JARVIS
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
